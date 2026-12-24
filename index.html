@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101828">
+  <title>LearnSetu | Learn. Practise. Prove.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-page="dashboard">
+      <span class="brand-mark">L<span>.</span></span>
+      <span>
+        <strong>LearnSetu</strong>
+        <small>Learn. Practise. Prove.</small>
+      </span>
+    </a>
+
+    <div class="workspace-label">WORKSPACE</div>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-link" data-page="projects"><span>▤</span> Projects</button>
+      <button class="nav-link" data-page="mentor"><span>♧</span> Mentor Feedback</button>
+      <button class="nav-link" data-page="faculty"><span>✓</span> Faculty Review</button>
+      <button class="nav-link" data-page="passport"><span>✧</span> Skill Passport</button>
+      <button class="nav-link" data-page="labs"><span>⚗</span> Virtual Labs</button>
+      <button class="nav-link" data-page="offline"><span>⇩</span> Offline Learning</button>
+      <button class="nav-link" data-page="profile"><span>◉</span> My Profile</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <span class="help-icon">✦</span>
+        <strong>Keep learning!</strong>
+        <p>Small steps today lead to big skills tomorrow.</p>
+      </div>
+
+      <div class="user-mini">
+        <div class="avatar">AS</div>
+        <div>
+          <strong id="sideName">Ananya Sharma</strong>
+          <small>Student account · Demo</small>
+        </div>
+        <span class="online-dot"></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-area">
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+      <button class="icon-btn mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+
+      <div class="breadcrumb">
+        <span>Workspace</span>
+        <b>/</b>
+        <strong id="breadcrumbCurrent">Dashboard</strong>
+      </div>
+
+      <div class="top-actions">
+        <span class="prototype-pill"><i></i> Prototype mode</span>
+
+        <label class="language-select">
+          <span>Language</span>
+          <select id="languageSelect" aria-label="Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="te">తెలుగు</option>
+          </select>
+        </label>
+
+        <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☾</button>
+
+        <button class="profile-chip" data-page="profile">
+          <span class="avatar">AS</span>
+          <span id="topName">Ananya Sharma</span>
+          <span>⌄</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+
+      <!-- 1. DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">YOUR LEARNING JOURNEY CONTINUES</div>
+            <h1>Good morning, <span id="welcomeName">Ananya</span> <span class="wave">✦</span></h1>
+            <p class="muted">Here’s what’s happening with your learning today.</p>
+          </div>
+          <button class="primary-btn" data-page="projects">＋ New project</button>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-tag">YOUR LEARNING SPACE</span>
+            <h2>Build skills.<br>Show what you know.</h2>
+            <p>Learn by doing, get meaningful feedback, and turn every project into proof of your skills.</p>
+            <button class="light-btn" data-page="labs">
+              Explore virtual labs <span>→</span>
+            </button>
+          </div>
+
+          <div class="hero-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-symbol">✳</div>
+            <div class="floating-note note-one">✦ &nbsp; Learn</div>
+            <div class="floating-note note-two">✓ &nbsp; Create</div>
+            <div class="floating-note note-three">↗ &nbsp; Grow</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Your overview</h2>
+            <p class="muted">A snapshot of your progress so far.</p>
+          </div>
+          <span class="subtle-label">THIS SEMESTER</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-icon purple">▤</span>
+              <span class="trend">↗ Active</span>
+            </div>
+            <strong class="stat-number" id="statProjects">3</strong>
+            <span class="stat-label">Projects created</span>
+            <div class="stat-foot">
+              <span class="mini-bar"><i style="width:65%"></i></span>
+              <small>Keep building</small>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-icon orange">⚗</span>
+              <span class="trend">↗ Practise</span>
+            </div>
+            <strong class="stat-number" id="statLabs">2</strong>
+            <span class="stat-label">Labs completed</span>
+            <div class="stat-foot">
+              <span class="mini-bar orange-bar"><i style="width:45%"></i></span>
+              <small>Hands-on learning</small>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-icon green">✧</span>
+              <span class="trend">↗ Growing</span>
+            </div>
+            <strong class="stat-number" id="statSkills">4</strong>
+            <span class="stat-label">Skills earned</span>
+            <div class="stat-foot">
+              <span class="mini-bar green-bar"><i style="width:80%"></i></span>
+              <small>Great progress</small>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-icon blue">✓</span>
+              <span class="trend">In review</span>
+            </div>
+            <strong class="stat-number" id="statReviews">1</strong>
+            <span class="stat-label">Reviews pending</span>
+            <div class="stat-foot">
+              <span class="mini-bar blue-bar"><i style="width:35%"></i></span>
+              <small>Awaiting feedback</small>
+            </div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Recent projects</h3>
+                <p class="muted">Your latest work</p>
+              </div>
+              <button class="text-btn" data-page="projects">View all →</button>
+            </div>
+            <div id="recentProjects" class="recent-list"></div>
+          </section>
+
+          <section class="panel progress-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Skill development</h3>
+                <p class="muted">Your learning momentum</p>
+              </div>
+              <span class="round-icon">✧</span>
+            </div>
+
+            <div class="progress-ring-wrap">
+              <div class="progress-ring">
+                <div>
+                  <strong>72%</strong>
+                  <small>Overall progress</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-legend">
+              <span><i class="legend-dot purple-dot"></i> Technical skills</span>
+              <b>4 skills</b>
+            </div>
+            <div class="progress-legend">
+              <span><i class="legend-dot orange-dot"></i> Practical learning</span>
+              <b>2 labs</b>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel quick-panel">
+          <div>
+            <span class="quick-icon">⚡</span>
+            <div>
+              <h3>Ready for a quick practice?</h3>
+              <p class="muted">Try a hands-on experiment in the virtual lab.</p>
+            </div>
+          </div>
+          <button class="secondary-btn" data-page="labs">Go to Virtual Labs →</button>
+        </section>
+      </section>
+
+      <!-- 2. PROJECTS -->
+      <section class="page" id="page-projects">
+        <div class="page-title-row">
+          <div>
+            <div class="eyebrow">CREATE & SHOWCASE</div>
+            <h1>My projects</h1>
+            <p class="muted">Build your portfolio one project at a time.</p>
+          </div>
+          <button class="primary-btn" id="addProjectBtn">＋ Add project</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            ⌕ <input id="projectSearch" placeholder="Search projects...">
+          </div>
+          <select id="projectFilter">
+            <option value="all">All projects</option>
+            <option value="In progress">In progress</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Approved">Approved</option>
+          </select>
+        </div>
+
+        <div class="project-grid" id="projectGrid"></div>
+      </section>
+
+      <!-- 3. MENTOR FEEDBACK -->
+      <section class="page" id="page-mentor">
+        <div class="page-title-row">
+          <div>
+            <div class="eyebrow">GUIDANCE THAT HELPS YOU GROW</div>
+            <h1>Mentor feedback</h1>
+            <p class="muted">Share your questions and learn from feedback.</p>
+          </div>
+        </div>
+
+        <div class="two-column">
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Request feedback</h3>
+                <p class="muted">Tell your mentor what you need help with.</p>
+              </div>
+            </div>
+
+            <form id="feedbackForm" class="form-stack">
+              <label>
+                Project
+                <select id="feedbackProject" required></select>
+              </label>
+
+              <label>
+                What would you like feedback on?
+                <select id="feedbackTopic">
+                  <option>Technical approach</option>
+                  <option>Code quality</option>
+                  <option>Project presentation</option>
+                  <option>Next steps</option>
+                </select>
+              </label>
+
+              <label>
+                Your message
+                <textarea id="feedbackMessage" rows="5" placeholder="Describe your question or the challenge you're facing..." required></textarea>
+              </label>
+
+              <button class="primary-btn" type="submit">Send feedback request →</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Feedback history</h3>
+                <p class="muted">Responses from your mentor</p>
+              </div>
+            </div>
+            <div id="feedbackList" class="feedback-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 4. FACULTY REVIEW -->
+      <section class="page" id="page-faculty">
+        <div class="page-title-row">
+          <div>
+            <div class="eyebrow">ACADEMIC CHECKPOINT</div>
+            <h1>Faculty review</h1>
+            <p class="muted">Track project submissions and review decisions.</p>
+          </div>
+        </div>
+
+        <div class="notice">
+          <span>ⓘ</span>
+          <p>This is a student-side demo review panel. Approvals are stored locally in this browser and are not sent to a real faculty member.</p>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Submitted projects</h3>
+              <p class="muted">Review status and available actions</p>
+            </div>
+            <span class="subtle-label" id="reviewCount">0 ITEMS</span>
+          </div>
+          <div id="facultyList"></div>
+        </section>
+      </section>
+
+      <!-- 5. SKILL PASSPORT -->
+      <section class="page" id="page-passport">
+        <div class="page-title-row">
+          <div>
+            <div class="eyebrow">YOUR ACHIEVEMENTS, IN ONE PLACE</div>
+            <h1>Skill passport</h1>
+            <p class="muted">A growing record of what you can do.</p>
+          </div>
+          <button class="secondary-btn" id="printPassport">↗ Print passport</button>
+        </div>
+
+        <div class="passport-hero">
+          <div class="passport-avatar">AS</div>
+          <div>
+            <span class="hero-tag">LEARNSETU SKILL PASSPORT</span>
+            <h2 id="passportName">Ananya Sharma</h2>
+            <p>Student learner · Building practical skills</p>
+          </div>
+          <div class="passport-score">
+            <strong id="passportCount">4</strong>
+            <span>Skills earned</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Verified skill collection</h2>
+            <p class="muted">Skills are added as you complete learning activities.</p>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+      </section>
+
+      <!-- 6. VIRTUAL LABS -->
+      <section class="page" id="page-labs">
+        <div class="page-title-row">
+          <div>
+            <div class="eyebrow">LEARN BY EXPERIMENTING</div>
+            <h1>Virtual labs</h1>
+            <p class="muted">Explore, experiment, and understand concepts through interactive simulations.</p>
+          </div>
+          <span class="live-pill"><i></i> SIMULATIONS READY</span>
+        </div>
+
+        <div class="lab-layout">
+          <aside class="lab-sidebar panel">
+            <h3>Experiments</h3>
+            <p class="muted small">ESP8266 · Beginner</p>
+            <div class="experiment-list" id="experimentList"></div>
+          </aside>
+
+          <section class="lab-workspace panel">
+            <div id="labContent"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 7. OFFLINE LEARNING -->
+      <section class="page" id="page-offline">
+        <div class="page-title-row">
+          <div>
+            <div class="eyebrow">LEARN ANYWHERE</div>
+            <h1>Offline learning</h1>
+            <p class="muted">Keep useful learning resources close at hand.</p>
+          </div>
+        </div>
+
+        <div class="notice">
+          <span>⇩</span>
+          <p>These demo resources can be marked as saved. Full offline file downloads can be connected in a later version.</p>
+        </div>
+
+        <div class="resource-grid" id="resourceGrid"></div>
+      </section>
+
+      <!-- 8. PROFILE -->
+      <section class="page" id="page-profile">
+        <div class="page-title-row">
+          <div>
+            <div class="eyebrow">YOUR LEARNING IDENTITY</div>
+            <h1>My profile</h1>
+            <p class="muted">Manage your personal and academic details.</p>
+          </div>
+        </div>
+
+        <div class="profile-layout">
+          <section class="panel profile-summary">
+            <div class="profile-big-avatar" id="profileInitials">AS</div>
+            <h2 id="profileHeading">Ananya Sharma</h2>
+            <p class="muted">Student account · Demo</p>
+            <span class="status-tag approved">Active learner</span>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Personal information</h3>
+                <p class="muted">Update your details below.</p>
+              </div>
+            </div>
+
+            <form id="profileForm" class="form-stack">
+              <div class="form-row">
+                <label>
+                  Full name
+                  <input id="profileName" required value="Ananya Sharma">
+                </label>
+                <label>
+                  Email address
+                  <input id="profileEmail" type="email" value="ananya@example.com" required>
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label>
+                  Institution
+                  <input id="profileInstitution" value="LearnSetu Demo College">
+                </label>
+                <label>
+                  Course / Department
+                  <input id="profileCourse" value="Electronics & Communication">
+                </label>
+              </div>
+
+              <label>
+                About me
+                <textarea id="profileAbout" rows="4">Curious learner exploring electronics, coding and practical projects.</textarea>
+              </label>
+
+              <button class="primary-btn" type="submit">Save changes</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <footer class="footer">
+        © 2026 LearnSetu
+        <span>Learn. Practise. Prove.</span>
+        <span>Prototype · Data stays in this browser</span>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<!-- ADD / EDIT PROJECT MODAL -->
+<div class="modal-backdrop" id="projectModal" aria-hidden="true">
+  <div class="modal">
+    <div class="modal-heading">
+      <div>
+        <span class="eyebrow">PORTFOLIO BUILDER</span>
+        <h2 id="modalTitle">Add a project</h2>
+      </div>
+      <button class="icon-btn" id="closeModal" aria-label="Close">✕</button>
+    </div>
+
+    <form id="projectForm" class="form-stack">
+      <input type="hidden" id="editProjectId">
+
+      <label>
+        Project title
+        <input id="projectTitle" placeholder="e.g. Smart plant watering system" required>
+      </label>
+
+      <label>
+        Short description
+        <textarea id="projectDescription" rows="3" placeholder="What are you building?" required></textarea>
+      </label>
+
+      <div class="form-row">
+        <label>
+          Category
+          <select id="projectCategory">
+            <option>IoT & Electronics</option>
+            <option>Web Development</option>
+            <option>Data Science</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label>
+          Status
+          <select id="projectStatus">
+            <option>In progress</option>
+            <option>Submitted</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+        <button type="submit" class="primary-btn">Save project</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast" role="status"></div>
+
+</body>
+</html>
